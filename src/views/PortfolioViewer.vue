@@ -8,8 +8,16 @@
     </div>
 
     <div class="mode-tabs">
-      <div class="mode-tab" :class="{ active: mode === 'self' }" @click="switchMode('self')">✍️ 自研项目</div>
-      <div class="mode-tab" :class="{ active: mode === 'vibe' }" @click="switchMode('vibe')">⚡ Vibe Coding</div>
+      <div
+        v-for="tab in tabs"
+        :key="tab.key"
+        class="mode-tab"
+        :class="{ active: mode === tab.key }"
+        @click="switchMode(tab.key)"
+      >
+        {{ tab.label }}
+        <span class="tab-count">{{ tab.count }}</span>
+      </div>
     </div>
 
     <div class="viewer-body">
@@ -31,7 +39,7 @@
           <div><strong>技术栈：</strong>{{ currentProject.tech }}</div>
         </div>
 
-        <a :href="currentProject.github" target="_blank" class="github-link">
+        <a v-if="currentProject.github" :href="currentProject.github" target="_blank" class="github-link">
           🐙 查看 GitHub 仓库
         </a>
 
@@ -52,88 +60,21 @@
 
 <script setup>
 import { ref, computed, nextTick } from 'vue'
+import { selfProjects, enterpriseProjects, vibeProjects } from '../data/projects'
 
 const imageArea = ref(null)
 const mode = ref('self')
 const currentIndex = ref(0)
 
-const selfProjects = [
-  {
-    name: 'SpaceY 船票定制',
-    meta: '创意视觉作品',
-    tags: ['Vue 3', 'GSAP', 'OGL', 'Tailwind CSS'],
-    description: '以太空旅行为主题的创意交互网站，集成 GSAP 滚动动画、OGL WebGL 银河系 3D 渲染与 Motion Vue 过渡效果。通过自定义滚动进度控制实现视差变换，打造沉浸式的火箭发射全流程动画体验。',
-    role: '前端开发',
-    tech: 'Vue 3.5, GSAP 3.15, OGL, Motion Vue, Tailwind CSS 4, @vueuse/core',
-    image: '/spacey.jpg',
-    github: 'https://github.com/Bergin-Ye/SpaceY',
-  },
-  {
-    name: 'TapSphere',
-    meta: 'NFC 卡片定制系统',
-    tags: ['Vue 3', 'Three.js', 'Element Plus', 'Sass'],
-    description: '基于 Three.js 的 3D 交互式 NFC 卡片定制平台，用户可实时预览卡片的 3D 渲染效果，支持本地存储设计历史记录与 base64 图片导出。Element Plus 构建的操作面板让卡片设计与预览一体化完成。',
-    role: '前端开发',
-    tech: 'Vue 3.5, Three.js 0.148, Element Plus, Pinia 3, Vite 7, Sass',
-    image: '/tapsphere.jpg',
-    github: 'https://github.com/Bergin-Ye/Tapsphere',
-  },
-  {
-    name: 'AI 心理健康助手',
-    meta: '前后端完整项目',
-    tags: ['Vue 3', 'Element Plus', 'ECharts', 'SSE'],
-    description: '全栈心理健康平台，包含用户端与管理员后台。用户可通过 SSE 流式对话与 AI 进行实时心理咨询，使用情绪日记记录每日心情变化。管理员端提供 ECharts 数据看板，可视化分析用户情绪趋势与咨询数据，支持富文本知识库管理。',
-    role: '前端开发',
-    tech: 'Vue 3.5, Element Plus, ECharts 6, Axios, WangEditor, SSE, Day.js, Sass',
-    image: '/心理健康.jpg',
-    github: 'https://github.com/Bergin-Ye/ai-',
-  },
-  {
-    name: 'FlowMind',
-    meta: '智能思绪整理平台',
-    tags: ['Vue 3', 'Pinia', 'DeepSeek API', 'Iconify'],
-    description: '一款 AI 驱动的思维整理工具，用户输入零散想法，通过 DeepSeek API 智能归类、提炼要点，将杂乱思绪转化为结构化笔记。',
-    role: '全栈开发',
-    tech: 'Vue 3.5, Pinia 3, Vue Router 5, Vite 8, DeepSeek API, @iconify/vue',
-    image: '/flowmind.jpg',
-    github: 'https://github.com/Bergin-Ye/flowmind',
-  },
-  {
-    name: 'B 站美团改造',
-    meta: 'Vue3 语法实战',
-    tags: ['Vue 3', 'Vant', 'Mock.js', '移动端'],
-    description: '将原 Vue2 美团移动端项目全面重构为 Vue3 Composition API 语法，采用 Vant 组件库还原美团核心交互界面，集成 Mock.js 模拟后端数据，配合 rem/vw 双重适配方案确保多端显示一致性。',
-    role: '独立开发',
-    tech: 'Vue 3.5, Vant 4.9, Pinia 3, Axios, Mock.js, Less, PostCSS',
-    image: '/美团.jpg',
-    github: 'https://github.com/Bergin-Ye/meituan-mobile',
-  },
+const projectMap = { self: selfProjects, enterprise: enterpriseProjects, vibe: vibeProjects }
+
+const tabs = [
+  { key: 'self', label: '✍️ 自研项目', count: selfProjects.length },
+  { key: 'enterprise', label: '🏭 企业实战', count: enterpriseProjects.length },
+  { key: 'vibe', label: '⚡ Vibe Coding', count: vibeProjects.length },
 ]
 
-const vibeProjects = [
-  {
-    name: '可玩广告工作室',
-    meta: '互动广告生成器',
-    tags: ['Vue 3', 'Phaser 3', 'Vite', 'JSZip'],
-    description: '在线可玩广告制作工具，内置 3 款游戏模板（跑酷射击、合成升级、飞刀乱斗），支持自定义素材上传、参数调节与实时预览，一键导出为自包含 HTML 或 ZIP 包。',
-    role: 'Vibe Coding',
-    tech: 'Vue 3.5, Phaser 3, JSZip, FileSaver, Vite',
-    image: '/可玩广.jpg',
-    github: 'https://github.com/Bergin-Ye/playable-ad-studio',
-  },
-  {
-    name: 'Duck Quiz',
-    meta: '八股文面试刷题',
-    tags: ['Vue 3', 'uni-app', 'SCSS', '多端'],
-    description: '面向前端求职者的面试刷题应用，支持 H5、微信小程序等多端运行。包含每日刷题、错题本、学习统计与心情记录等功能，暖色系 UI 设计。',
-    role: 'Vibe Coding',
-    tech: 'Vue 3, uni-app, Vite, SCSS',
-    image: '/duckquiz.jpg',
-    github: 'https://github.com/Bergin-Ye/Duck-Quiz',
-  },
-]
-
-const projects = computed(() => mode.value === 'self' ? selfProjects : vibeProjects)
+const projects = computed(() => projectMap[mode.value])
 const currentProject = computed(() => projects.value[currentIndex.value])
 
 function scrollToTop() {
@@ -183,32 +124,56 @@ function next() {
 .mode-tabs {
   display: flex;
   background: var(--xp-menu-bg);
-  padding: 0 8px;
-  gap: 2px;
+  padding: 6px 8px 0;
+  gap: 4px;
   border-bottom: 1px solid var(--xp-border);
 }
 
 .mode-tab {
-  padding: 4px 14px;
+  padding: 6px 16px;
   font-size: 11px;
   cursor: pointer;
-  border: 1px solid transparent;
+  border: 1px solid #8a8678;
   border-bottom: none;
-  border-radius: 3px 3px 0 0;
-  color: #666;
+  border-radius: 5px 5px 0 0;
+  color: #444;
+  background: linear-gradient(to bottom, #f5f4ec, #d9d6c6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  user-select: none;
+  transition: all 0.15s;
 }
 
 .mode-tab:hover {
-  background: #e8e8d8;
+  color: var(--xp-link);
+  background: linear-gradient(to bottom, #fffef8, #e8e6d8);
+  box-shadow: inset 0 1px 0 #fff;
 }
 
 .mode-tab.active {
-  background: #fff;
-  color: #333;
-  font-weight: bold;
-  border-color: var(--xp-border);
+  background: linear-gradient(to bottom, var(--xp-taskbar-start), var(--xp-taskbar-end));
+  color: #fff;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
+  border-color: #2455a8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 6px rgba(36, 85, 168, 0.35);
   position: relative;
   top: 1px;
+}
+
+.tab-count {
+  display: inline-block;
+  min-width: 16px;
+  margin-left: 5px;
+  padding: 0 4px;
+  font-size: 9px;
+  line-height: 14px;
+  text-align: center;
+  border-radius: 7px;
+  background: rgba(0, 0, 0, 0.12);
+  color: inherit;
+}
+
+.mode-tab.active .tab-count {
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .viewer-body {

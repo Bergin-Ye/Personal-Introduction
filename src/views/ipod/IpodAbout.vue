@@ -11,6 +11,11 @@
     <div class="section">
       <div class="section-title">💼 实习经历</div>
       <div class="item">
+        <div class="item-title">开发实习生</div>
+        <div class="item-time">昊昱精密机电 · 2026.06-08</div>
+        <div class="item-desc">独立开发并上线 4 个全栈系统：机床监控大屏、多公司业务数据管理、AI 视频中心、通用单据管理；制作公司官网</div>
+      </div>
+      <div class="item">
         <div class="item-title">售前实习生</div>
         <div class="item-time">双纽数字科技 · 2025.07-09</div>
       </div>

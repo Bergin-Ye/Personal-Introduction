@@ -29,8 +29,9 @@
       <div class="content">
         <h1>Hi, 我是叶柏君 👋</h1>
         <p class="intro">
-          广东财经大学大三学生，专注于前端开发与 AI 应用。
-          热爱用代码创造有价值的数字产品，擅长 Vue 3 生态和 AI 工具集成。
+          广东财经大学大三在读，专注前端、兼修全栈，也是个深度 AI 玩家。
+          喜欢用代码把想法变成真实可用的产品——已经独立上线过 4 个企业级系统，
+          Vue 3 生态和 AI 开发工具玩得都很熟。
         </p>
 
                 <h2>🎓 教育背景</h2>
@@ -40,6 +41,19 @@
         </div>
 
         <h2>💼 实习经历</h2>
+        <div class="experience-card">
+          <div class="exp-title">开发实习生</div>
+          <div class="exp-company">昊昱精密机电有限公司</div>
+          <div class="exp-time">2026.06 - 2026.08</div>
+          <ul class="exp-list">
+            <li>独立设计、开发并上线 4 个正在实际使用的全栈系统，全程搭配 AI 提效</li>
+            <li>机床监控大屏：协议不明的设备先配置再接入，摄像头实时预览，机床拖拽摆放、状态秒级刷新</li>
+            <li>多公司业务数据管理系统：各公司数据隔离，工时与超比金额自动计算，OCR 拍单自动录入</li>
+            <li>AI 视频中心：集成 OpenMontage，一句话脚本即可一键生成完整视频</li>
+            <li>通用单据管理系统：一套字段配置引擎管起 10 种单据</li>
+            <li>制作并维护公司官网</li>
+          </ul>
+        </div>
         <div class="experience-card">
           <div class="exp-title">售前实习生</div>
           <div class="exp-company">双纽数字科技有限公司</div>

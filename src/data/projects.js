@@ -1,0 +1,131 @@
+// 作品集项目数据（桌面端与移动端共用）
+// github 字段可选：没有公开仓库的项目不设置，UI 会自动隐藏链接按钮
+
+export const selfProjects = [
+  {
+    icon: '🚀',
+    name: 'SpaceY 船票定制',
+    meta: '创意视觉作品',
+    tags: ['Vue 3', 'GSAP', 'OGL', 'Tailwind CSS'],
+    description: '围绕「火箭发射」的一场沉浸式太空旅行。滚动页面时，OGL 渲染的银河系在眼前流转，GSAP 驱动的视差让画面跟着你的节奏推进，火箭一节节点火升空——就像在看一部自己掌控进度条的太空电影。',
+    role: '前端开发',
+    tech: 'Vue 3.5, GSAP 3.15, OGL, Motion Vue, Tailwind CSS 4, @vueuse/core',
+    image: '/spacey.jpg',
+    github: 'https://github.com/Bergin-Ye/SpaceY',
+  },
+  {
+    icon: '📱',
+    name: 'TapSphere',
+    meta: 'NFC 卡片定制系统',
+    tags: ['Vue 3', 'Three.js', 'Element Plus', 'Sass'],
+    description: '给自己设计一张 NFC 卡片的 3D 工作室。图案、材质随手挑，Three.js 实时渲染让每一次调整都立刻可见，改满意了直接导出图片去定制；设计历史存在本地，灵感断了随时接着做。',
+    role: '前端开发',
+    tech: 'Vue 3.5, Three.js 0.148, Element Plus, Pinia 3, Vite 7, Sass',
+    image: '/tapsphere.jpg',
+    github: 'https://github.com/Bergin-Ye/Tapsphere',
+  },
+  {
+    icon: '🧠',
+    name: 'AI 心理健康助手',
+    meta: '前后端完整项目',
+    tags: ['Vue 3', 'Element Plus', 'ECharts', 'SSE'],
+    description: '一个全天在线、愿意倾听的 AI 心理咨询师。SSE 流式对话让回复像真人聊天一样自然，情绪日记默默记录每天的心情起伏；管理员端用 ECharts 看板读懂情绪趋势，富文本知识库让咨询内容越用越全。',
+    role: '前端开发',
+    tech: 'Vue 3.5, Element Plus, ECharts 6, Axios, WangEditor, SSE, Day.js, Sass',
+    image: '/心理健康.jpg',
+    github: 'https://github.com/Bergin-Ye/ai-',
+  },
+  {
+    icon: '💡',
+    name: 'FlowMind',
+    meta: '智能思绪整理平台',
+    tags: ['Vue 3', 'Pinia', 'DeepSeek API', 'Iconify'],
+    description: '脑子里的想法太乱的时候，把碎碎念丢进来就好。FlowMind 调用 DeepSeek 自动归类、提炼要点，把零散思绪整理成清晰的结构化笔记，灵感不再随手就丢。',
+    role: '全栈开发',
+    tech: 'Vue 3.5, Pinia 3, Vue Router 5, Vite 8, DeepSeek API, @iconify/vue',
+    image: '/flowmind.jpg',
+    github: 'https://github.com/Bergin-Ye/flowmind',
+  },
+  {
+    icon: '🛒',
+    name: 'B 站美团改造',
+    meta: 'Vue3 语法实战',
+    tags: ['Vue 3', 'Vant', 'Mock.js', '移动端'],
+    description: '用 Vue3 把整个美团移动端重写了一遍练手：Composition API + Vant 还原核心交互，Mock.js 模拟真实接口数据，rem/vw 双重适配让它在各种屏宽下都保持舒服的显示。',
+    role: '独立开发',
+    tech: 'Vue 3.5, Vant 4.9, Pinia 3, Axios, Mock.js, Less, PostCSS',
+    image: '/美团.jpg',
+    github: 'https://github.com/Bergin-Ye/meituan-mobile',
+  },
+]
+
+export const enterpriseProjects = [
+  {
+    icon: '🏭',
+    name: '多公司业务数据管理系统',
+    meta: '企业级多公司数据管理系统',
+    tags: ['Vue 3', 'Spring Boot', 'MyBatis', 'MySQL'],
+    description: '一套通用的多公司业务数据管理系统，已在金属加工企业落地使用，同样适用于其它行业公司。管理员自己配置公司，各公司数据自动隔离、互不串扰；送货、维修、结算、物料等业务模块让日常台账清清楚楚。最容易算错的工时、超比金额全部自动计算，跨 5 张表的月度统计一键汇总、到点自动刷新。OCR 对着单据拍一下就自动录入，语音报关键词也能秒填表，Excel 批量导入导出、手机验证码登录都安排上了。',
+    role: '独立全栈开发',
+    tech: 'Vue 3.5, Element Plus, Pinia, Vite, Spring Boot 3, MyBatis, MySQL, EasyExcel, 阿里云短信, 通义千问 OCR',
+    image: '/business-system.jpg',
+  },
+  {
+    icon: '🖥️',
+    name: '机床监控大屏系统',
+    meta: 'IoT 设备可视化监控系统',
+    tags: ['Vue 3', 'Netty', 'MQTT', 'Modbus', 'Redis'],
+    description: '工厂机床的「实时状态地图」。设备协议五花八门又不透明？不用猜——先在系统里配置好连接协议和解析协议（TCP/UDP/MQTT + Modbus/HJ212），配好自动接入，数据经 Redis + WebSocket 秒级刷上大屏。摄像头画面实时预览，机床正常 / 维修 / 报警一眼分辨，报警自动高亮；新建的机床拖到平面图上就能摆好位置，海量历史数据按天归档，再多也不卡。',
+    role: '独立全栈开发',
+    tech: 'Vue 3.5, ECharts, flv.js, WebGL, Element Plus, Spring Boot 3, Netty, Paho MQTT, MyBatis-Plus, MySQL, Redis, WebSocket',
+    image: '/machine-monitor.jpg',
+  },
+  {
+    icon: '🎬',
+    name: 'AI 视频中心',
+    meta: '企业营销 AI 视频生成平台',
+    tags: ['Vue 3', 'FastAPI', 'ffmpeg', 'OpenMontage'],
+    description: '把一句话脚本变成一部完整视频。集成通义万相与火山方舟 Seedance 双通道做基础生成，更硬核的是自研的「一键成片」流水线：AI 先把脚本拆成镜头、按标签自动匹配素材、缺的镜头让 AI 补画，再并发生成各分镜、逐句配音，最后由 ffmpeg 无缝拼成成片。任务队列在后台默默跑，进度实时可见，某个通道抽风还会自动切到备用。',
+    role: '全栈开发 · 视频生成板块',
+    tech: 'Vue 3.5, Tailwind CSS, FastAPI, SQLAlchemy, MySQL, SSE, ffmpeg, OpenMontage, 通义万相, 火山方舟 Seedance',
+    image: '/video-center.jpg',
+  },
+  {
+    icon: '📋',
+    name: '单据管理系统',
+    meta: '通用单据管理系统',
+    tags: ['Vue 3', 'Spring Boot', 'MyBatis-Plus', 'EasyExcel'],
+    description: '一套「以配置代替开发」的单据系统。只用两张物理表加 JSON 字段配置，就撑起销售、采购、出入库等 10 种单据的增删改查，前端、后端、Excel 导入导出共用同一份配置，新增一种单据几乎不用改代码。同编号自动合并、重复编号自动拦截、全局模糊搜索，每个人爱看的列也都会被记住。',
+    role: '独立全栈开发',
+    tech: 'Vue 3.5, Element Plus, Pinia, Vite, Spring Boot 3, MyBatis-Plus, MySQL, EasyExcel, Spring Security',
+    image: '/document-system.jpg',
+  },
+]
+
+export const vibeProjects = [
+  {
+    icon: '🎮',
+    name: '可玩广告工作室',
+    meta: '互动广告生成器',
+    tags: ['Vue 3', 'Phaser 3', 'Vite', 'JSZip'],
+    description: '在线做「能玩」的广告。内置跑酷射击、合成升级、飞刀乱斗 3 款游戏模板，素材自定义上传、参数实时调节、效果即时预览，做完一键导出成独立 HTML 或 ZIP 包，扔到哪都能跑。',
+    role: 'Vibe Coding',
+    tech: 'Vue 3.5, Phaser 3, JSZip, FileSaver, Vite',
+    image: '/可玩广.jpg',
+    github: 'https://github.com/Bergin-Ye/playable-ad-studio',
+  },
+  {
+    icon: '🦆',
+    name: 'Duck Quiz',
+    meta: '八股文面试刷题',
+    tags: ['Vue 3', 'uni-app', 'SCSS', '多端'],
+    description: '给前端求职者的刷题搭子。H5、小程序一套代码多端跑，每日刷题、错题本、学习统计、心情记录都有，暖暖的色调让备考也少一点焦虑。',
+    role: 'Vibe Coding',
+    tech: 'Vue 3, uni-app, Vite, SCSS',
+    image: '/duckquiz.jpg',
+    github: 'https://github.com/Bergin-Ye/Duck-Quiz',
+  },
+]
+
+// 所有作品图片（站点进入时用于预加载）
+export const allProjectImages = [...selfProjects, ...enterpriseProjects, ...vibeProjects].map((p) => p.image)

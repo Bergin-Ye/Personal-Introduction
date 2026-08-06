@@ -2,8 +2,16 @@
   <div class="ipod-portfolio">
     <div v-if="!selected" class="list-view">
       <div class="mode-tabs">
-        <div class="mode-tab" :class="{ active: mode === 'self' }" @click="mode = 'self'">✍️ 自研</div>
-        <div class="mode-tab" :class="{ active: mode === 'vibe' }" @click="mode = 'vibe'">⚡ Vibe</div>
+        <div
+          v-for="tab in tabs"
+          :key="tab.key"
+          class="mode-tab"
+          :class="{ active: mode === tab.key }"
+          @click="mode = tab.key; highlightIndex = 0"
+        >
+          {{ tab.label }}
+          <span class="tab-count">{{ tab.count }}</span>
+        </div>
       </div>
       <div class="list-body">
         <div
@@ -39,7 +47,7 @@
           </div>
           <div class="detail-desc">{{ selected.description }}</div>
           <div class="detail-tech"><strong>技术栈：</strong>{{ selected.tech }}</div>
-          <a :href="selected.github" target="_blank" class="github-btn">🐙 查看 GitHub</a>
+          <a v-if="selected.github" :href="selected.github" target="_blank" class="github-btn">🐙 查看 GitHub</a>
         </div>
       </div>
     </div>
@@ -48,6 +56,7 @@
 
 <script setup>
 import { ref, computed, inject, watch } from 'vue'
+import { selfProjects, enterpriseProjects, vibeProjects } from '../../data/projects'
 
 const mode = ref('self')
 const selected = ref(null)
@@ -85,20 +94,15 @@ watch(wheelAction, (action) => {
   }
 })
 
-const selfProjects = [
-  { icon: '🚀', name: 'SpaceY 船票定制', meta: '创意视觉作品', tags: ['Vue 3', 'GSAP', 'OGL', 'Tailwind CSS'], description: '以太空旅行为主题的创意交互网站，集成 GSAP 滚动动画、OGL WebGL 银河系 3D 渲染与 Motion Vue 过渡效果。', role: '前端开发', tech: 'Vue 3.5, GSAP 3.15, OGL, Motion Vue, Tailwind CSS 4', image: '/spacey.jpg', github: 'https://github.com/Bergin-Ye/SpaceY' },
-  { icon: '📱', name: 'TapSphere', meta: 'NFC 卡片定制系统', tags: ['Vue 3', 'Three.js', 'Element Plus', 'Sass'], description: '基于 Three.js 的 3D 交互式 NFC 卡片定制平台，用户可实时预览卡片的 3D 渲染效果。', role: '前端开发', tech: 'Vue 3.5, Three.js 0.148, Element Plus, Pinia 3', image: '/tapsphere.jpg', github: 'https://github.com/Bergin-Ye/Tapsphere' },
-  { icon: '🧠', name: 'AI 心理健康助手', meta: '前后端完整项目', tags: ['Vue 3', 'Element Plus', 'ECharts', 'SSE'], description: '全栈心理健康平台，用户可通过 SSE 流式对话与 AI 进行实时心理咨询。', role: '前端开发', tech: 'Vue 3.5, Element Plus, ECharts 6, Axios, SSE', image: '/心理健康.jpg', github: 'https://github.com/Bergin-Ye/ai-' },
-  { icon: '💡', name: 'FlowMind', meta: '智能思绪整理平台', tags: ['Vue 3', 'Pinia', 'DeepSeek API'], description: 'AI 驱动的思维整理工具，通过 DeepSeek API 智能归类、提炼要点。', role: '全栈开发', tech: 'Vue 3.5, Pinia 3, DeepSeek API, @iconify/vue', image: '/flowmind.jpg', github: 'https://github.com/Bergin-Ye/flowmind' },
-  { icon: '🛒', name: 'B 站美团改造', meta: 'Vue3 语法实战', tags: ['Vue 3', 'Vant', 'Mock.js'], description: '将 Vue2 美团项目全面重构为 Vue3 Composition API，采用 Vant 组件库。', role: '独立开发', tech: 'Vue 3.5, Vant 4.9, Pinia 3, Mock.js, Less', image: '/美团.jpg', github: 'https://github.com/Bergin-Ye/meituan-mobile' },
+const projectMap = { self: selfProjects, enterprise: enterpriseProjects, vibe: vibeProjects }
+
+const tabs = [
+  { key: 'self', label: '✍️ 自研', count: selfProjects.length },
+  { key: 'enterprise', label: '🏭 企业', count: enterpriseProjects.length },
+  { key: 'vibe', label: '⚡ Vibe', count: vibeProjects.length },
 ]
 
-const vibeProjects = [
-  { icon: '🎮', name: '可玩广告工作室', meta: '互动广告生成器', tags: ['Vue 3', 'Phaser 3', 'Vite'], description: '在线可玩广告制作工具，内置 3 款游戏模板，支持自定义素材上传与一键导出。', role: 'Vibe Coding', tech: 'Vue 3.5, Phaser 3, JSZip, FileSaver', image: '/可玩广.jpg', github: 'https://github.com/Bergin-Ye/playable-ad-studio' },
-  { icon: '🦆', name: 'Duck Quiz', meta: '八股文面试刷题', tags: ['Vue 3', 'uni-app', 'SCSS'], description: '面向前端求职者的面试刷题应用，支持 H5、微信小程序等多端运行。', role: 'Vibe Coding', tech: 'Vue 3, uni-app, Vite, SCSS', image: '/duckquiz.jpg', github: 'https://github.com/Bergin-Ye/Duck-Quiz' },
-]
-
-const currentList = computed(() => mode.value === 'self' ? selfProjects : vibeProjects)
+const currentList = computed(() => projectMap[mode.value])
 
 function selectProject(item) {
   selected.value = item
@@ -110,14 +114,34 @@ function selectProject(item) {
 
 .mode-tabs {
   display: flex; background: #c8c8c0; border-bottom: 1px solid #aaa; flex-shrink: 0;
+  padding: 5px 4px 0; gap: 3px;
 }
 .mode-tab {
-  flex: 1; text-align: center; padding: 3px 0; font-size: 9px; cursor: pointer; color: #666;
+  flex: 1; text-align: center; padding: 4px 0 3px; font-size: 9px; cursor: pointer; color: #555;
   font-family: var(--font-pixel);
+  border: 1px solid #8a8678; border-bottom: none; border-radius: 4px 4px 0 0;
+  background: linear-gradient(to bottom, #f5f4ec, #d9d6c6);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+  user-select: none;
+  transition: all 0.15s;
+}
+.mode-tab:hover {
+  color: #2455a8;
+  background: linear-gradient(to bottom, #fffef8, #e8e6d8);
 }
 .mode-tab.active {
   background: linear-gradient(to bottom, #4a7abf, #3a6aad); color: white; font-weight: bold;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.35);
+  border-color: #3a6aad;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+  position: relative; top: 1px;
 }
+.tab-count {
+  display: inline-block; min-width: 14px; margin-left: 3px; padding: 0 3px;
+  font-size: 8px; line-height: 12px; text-align: center; border-radius: 6px;
+  background: rgba(0,0,0,0.12); color: inherit;
+}
+.mode-tab.active .tab-count { background: rgba(255,255,255,0.28); }
 
 .list-view { display: flex; flex-direction: column; }
 .list-body { background: linear-gradient(to bottom, #e8e8f0, #d8d8e0); }
