@@ -23,7 +23,11 @@
     <div class="viewer-body">
       <div class="image-area" ref="imageArea">
         <div class="image-wrapper">
-          <img :src="currentProject.image" :alt="currentProject.name" class="project-img" />
+          <img v-if="currentProject.image" :src="currentProject.image" :alt="currentProject.name" class="project-img" />
+          <div v-else class="img-placeholder">
+            <div class="ph-icon">{{ currentProject.icon }}</div>
+            <div class="ph-text">企业内部系统，涉及公司数据，暂不展示截图</div>
+          </div>
         </div>
       </div>
 
@@ -307,4 +311,10 @@ function next() {
   display: flex;
   justify-content: space-between;
 }
+.img-placeholder {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; min-height: 260px; background: #f3f3f3; color: #888; text-align: center; padding: 24px;
+}
+.img-placeholder .ph-icon { font-size: 56px; }
+.img-placeholder .ph-text { font-size: 12px; }
 </style>

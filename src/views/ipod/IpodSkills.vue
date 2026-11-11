@@ -23,21 +23,23 @@ const activeTab = ref('frontend')
 
 const tabs = [
   { key: 'frontend', label: '前端' },
-  { key: 'tools', label: '工具' },
+  { key: 'tools', label: '后端/工具' },
   { key: 'design', label: '设计' },
   { key: 'ai', label: 'AI' },
 ]
 
 const skills = {
   frontend: [
-    { name: 'Vue 3', color: 'green' }, { name: 'Pinia', color: 'green' }, { name: 'Vue Router', color: 'green' },
+    { name: 'Vue 3', color: 'green' }, { name: 'Vue 2', color: 'green' }, { name: 'TypeScript', color: 'green' }, { name: 'Pinia', color: 'green' }, { name: 'Vue Router', color: 'green' },
     { name: 'JavaScript', color: 'green' }, { name: 'HTML5', color: 'green' }, { name: 'CSS3', color: 'green' },
-    { name: 'Tailwind', color: 'blue' }, { name: 'Vant', color: 'blue' }, { name: 'Element Plus', color: 'blue' },
+    { name: 'Tailwind', color: 'blue' }, { name: 'Vant', color: 'blue' }, { name: 'Element Plus', color: 'blue' }, { name: 'Element UI', color: 'blue' }, { name: 'React', color: 'blue' },
     { name: 'Three.js', color: 'blue' }, { name: 'GSAP', color: 'blue' }, { name: 'ECharts', color: 'blue' },
     { name: 'Sass/Less', color: 'orange' }, { name: 'PostCSS', color: 'orange' }, { name: 'Axios', color: 'orange' },
     { name: 'uni-app', color: 'orange' }, { name: 'Motion Vue', color: 'orange' }, { name: 'WangEditor', color: 'orange' },
   ],
   tools: [
+    { name: 'Spring Boot', color: 'green' }, { name: 'MyBatis', color: 'green' }, { name: 'MySQL', color: 'green' },
+    { name: 'Redis', color: 'blue' }, { name: 'FastAPI', color: 'blue' }, { name: 'Vuex', color: 'blue' },
     { name: 'Vite', color: 'green' }, { name: 'Webpack', color: 'green' }, { name: 'Git', color: 'green' },
     { name: 'npm', color: 'blue' }, { name: 'VS Code', color: 'blue' }, { name: 'Chrome DevTools', color: 'blue' },
     { name: 'Figma', color: 'orange' }, { name: 'Postman', color: 'orange' }, { name: 'Mock.js', color: 'orange' },
@@ -49,7 +51,7 @@ const skills = {
   ],
   ai: [
     { name: 'DeepSeek API', color: 'green' }, { name: 'Claude', color: 'green' }, { name: 'ChatGPT', color: 'green' },
-    { name: 'Cursor', color: 'blue' }, { name: 'AntiGravity', color: 'orange' },
+    { name: 'Cursor', color: 'blue' }, { name: 'Codex', color: 'blue' }, { name: 'AntiGravity', color: 'orange' },
   ],
 }
 

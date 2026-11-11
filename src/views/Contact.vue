@@ -16,7 +16,7 @@
           <div class="item-avatar"><img src="/头像.jpg" alt="头像" /></div>
           <div>
             <div class="item-name">叶柏君</div>
-            <div class="item-role">前端开发 · 大三</div>
+            <div class="item-role">全栈开发 · 2027 届</div>
           </div>
         </div>
       </div>
@@ -26,7 +26,7 @@
           <div class="detail-avatar"><img src="/头像.jpg" alt="头像" /></div>
           <div>
             <div class="detail-name">叶柏君 / BERGIN YE</div>
-            <div class="detail-school">广东财经大学 · 大三</div>
+            <div class="detail-school">广东财经大学 · 2027 届</div>
             <div class="status-badge">● 可接受实习机会</div>
           </div>
         </div>

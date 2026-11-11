@@ -4,20 +4,26 @@
       <div class="avatar"><img src="/头像.jpg" alt="头像" /></div>
       <div class="profile-info">
         <div class="name">叶柏君 / Bergin Ye</div>
-        <div class="sub">广东财经大学 · 大三 · 21岁</div>
+        <div class="sub">广东财经大学 · 2027 届 · 21岁</div>
       </div>
     </div>
 
     <div class="section">
       <div class="section-title">💼 实习经历</div>
       <div class="item">
+        <div class="item-title">前端开发实习生</div>
+        <div class="item-time">广州商科集团 · 2026.08-11</div>
+        <div class="item-desc">独立承担质检 MES、CRM（Web + H5）、PDA 手持端三条业务线的前端开发与联调</div>
+      </div>
+      <div class="item">
         <div class="item-title">开发实习生</div>
         <div class="item-time">昊昱精密机电 · 2026.06-08</div>
-        <div class="item-desc">独立开发并上线 4 个全栈系统：机床监控大屏、多公司业务数据管理、AI 视频中心、通用单据管理；制作公司官网</div>
+        <div class="item-desc">负责可视化大屏前端并参与数据接入；主要开发生产数据管理系统（ERP）前后端</div>
       </div>
       <div class="item">
         <div class="item-title">售前实习生</div>
         <div class="item-time">双纽数字科技 · 2025.07-09</div>
+        <div class="item-desc">后台管理系统页面搭建、企业静态页、校园安防监控地图</div>
       </div>
     </div>
 
@@ -42,7 +48,7 @@
       <div class="section-title">🎓 教育背景</div>
       <div class="item">
         <div class="item-title">广东财经大学</div>
-        <div class="item-desc">本科在读 · 大三</div>
+        <div class="item-desc">人工智能 · 本科 · 2027 届</div>
       </div>
     </div>
   </div>

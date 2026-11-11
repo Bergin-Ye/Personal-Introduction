@@ -13,7 +13,7 @@
 
         <div class="info-section">
           <div class="info-item">📍 广东财经大学</div>
-          <div class="info-item">🎓 大三 · 21岁</div>
+          <div class="info-item">🎓 2027 届 · 21岁</div>
           <div class="info-item">🌐 中文 / 英语</div>
         </div>
 
@@ -29,35 +29,46 @@
       <div class="content">
         <h1>Hi, 我是叶柏君 👋</h1>
         <p class="intro">
-          广东财经大学大三在读，专注前端、兼修全栈，也是个深度 AI 玩家。
-          喜欢用代码把想法变成真实可用的产品——已经独立上线过 4 个企业级系统，
-          Vue 3 生态和 AI 开发工具玩得都很熟。
+          广东财经大学人工智能专业 2027 届，前端起步、正在向全栈发展，也是个深度 AI 玩家。
+          在企业实习中负责过质检 MES、CRM（Web + H5）、PDA 手持端等业务线的前端，
+          以及生产数据管理系统和可视化大屏的开发；Vue 全家桶和 AI 开发工具都很熟。
         </p>
 
                 <h2>🎓 教育背景</h2>
         <div class="education-card">
           <div class="edu-title">广东财经大学</div>
-          <div class="edu-major">本科在读 · 大三</div>
+          <div class="edu-major">人工智能 · 本科 · 2027 届</div>
         </div>
 
         <h2>💼 实习经历</h2>
+        <div class="experience-card">
+          <div class="exp-title">前端开发实习生</div>
+          <div class="exp-company">广州商科集团</div>
+          <div class="exp-time">2026.08 - 2026.11</div>
+          <ul class="exp-list">
+            <li>独立承担质检 MES、CRM（Web + H5）、PDA 手持端三条业务线的前端设计、开发与联调</li>
+            <li>数码生产质检 MES：库位、入库、库存、调拨、盘点、出库、打包称重与 SN 追溯，70+ 个页面与组件</li>
+            <li>CRM 海外订单：Web 端订单与财务全链路，H5 端基于 uni-app + Vue 3 并接入钉钉免登</li>
+            <li>skPDA：Android 手持作业端，扫码录入、本地暂存按序提交，与 MES 后台协同</li>
+          </ul>
+        </div>
         <div class="experience-card">
           <div class="exp-title">开发实习生</div>
           <div class="exp-company">昊昱精密机电有限公司</div>
           <div class="exp-time">2026.06 - 2026.08</div>
           <ul class="exp-list">
-            <li>独立设计、开发并上线 4 个正在实际使用的全栈系统，全程搭配 AI 提效</li>
-            <li>机床监控大屏：协议不明的设备先配置再接入，摄像头实时预览，机床拖拽摆放、状态秒级刷新</li>
-            <li>多公司业务数据管理系统：各公司数据隔离，工时与超比金额自动计算，OCR 拍单自动录入</li>
-            <li>AI 视频中心：集成 OpenMontage，一句话脚本即可一键生成完整视频</li>
-            <li>通用单据管理系统：一套字段配置引擎管起 10 种单据</li>
-            <li>制作并维护公司官网</li>
+            <li>智慧工厂可视化大屏：独立负责大屏与管理后台前端，参与数据接入引擎与接口设计，覆盖多协议接入、实时推送与摄像头联动</li>
+            <li>生产数据管理系统（ERP）：主要开发者，前端整体开发与通用封装，并负责后端权限、Excel 导入导出与定时统计，含多公司数据隔离与 OCR 录入</li>
           </ul>
         </div>
         <div class="experience-card">
           <div class="exp-title">售前实习生</div>
           <div class="exp-company">双纽数字科技有限公司</div>
           <div class="exp-time">2025.07.13 - 2025.09.15</div>
+          <ul class="exp-list">
+            <li>参与后台管理系统页面搭建、样式还原与联调，独立完成 2 个企业静态展示页</li>
+            <li>开发校园安防监控地图，批量标注摄像头点位并对接告警接口</li>
+          </ul>
         </div>
 
         <h2>🚀 创业经历</h2>

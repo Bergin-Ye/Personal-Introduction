@@ -38,7 +38,8 @@
         <span class="detail-title">{{ selected.name }}</span>
       </div>
       <div class="detail-body">
-        <img :src="selected.image" :alt="selected.name" class="detail-img" />
+        <img v-if="selected.image" :src="selected.image" :alt="selected.name" class="detail-img" />
+        <div v-else class="detail-placeholder">{{ selected.icon }}</div>
         <div class="detail-info">
           <div class="detail-name">{{ selected.name }}</div>
           <div class="detail-meta">{{ selected.meta }} · {{ selected.role }}</div>
@@ -181,5 +182,9 @@ function selectProject(item) {
   display: block; text-align: center; background: #24292e; color: #fff;
   font-size: 9px; padding: 4px 8px; border-radius: 3px; text-decoration: none;
   font-family: var(--font-pixel);
+}
+.detail-placeholder {
+  display: flex; align-items: center; justify-content: center;
+  height: 90px; font-size: 40px; background: #eee;
 }
 </style>
