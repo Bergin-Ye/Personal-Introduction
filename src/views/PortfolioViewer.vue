@@ -23,7 +23,22 @@
     <div class="viewer-body">
       <div class="image-area" ref="imageArea">
         <div class="image-wrapper">
-          <img v-if="currentProject.image" :src="currentProject.image" :alt="currentProject.name" class="project-img" />
+          <div v-if="currentProject.image && !imageLoaded" class="img-loading">
+            <div class="spinner"></div>
+            <span>加载中…</span>
+          </div>
+          <img
+            v-if="currentProject.image"
+            :key="currentProject.image"
+            :src="currentProject.image"
+            :alt="currentProject.name"
+            class="project-img"
+            :class="{ loaded: imageLoaded }"
+            decoding="async"
+            fetchpriority="high"
+            @load="onImageLoad"
+            @error="imageLoaded = true"
+          />
           <div v-else class="img-placeholder">
             <div class="ph-icon">{{ currentProject.icon }}</div>
             <div class="ph-text">企业内部系统，涉及公司数据，暂不展示截图</div>
@@ -63,23 +78,50 @@
 </template>
 
 <script setup>
-import { ref, computed, nextTick } from 'vue'
-import { selfProjects, enterpriseProjects, vibeProjects } from '../data/projects'
+import { ref, computed, nextTick, watch } from 'vue'
+import { selfProjects, enterpriseProjects } from '../data/projects'
 
 const imageArea = ref(null)
 const mode = ref('self')
 const currentIndex = ref(0)
+const imageLoaded = ref(false)
 
-const projectMap = { self: selfProjects, enterprise: enterpriseProjects, vibe: vibeProjects }
+const projectMap = { self: selfProjects, enterprise: enterpriseProjects }
 
 const tabs = [
   { key: 'self', label: '✍️ 自研项目', count: selfProjects.length },
   { key: 'enterprise', label: '🏭 企业实战', count: enterpriseProjects.length },
-  { key: 'vibe', label: '⚡ Vibe Coding', count: vibeProjects.length },
 ]
 
 const projects = computed(() => projectMap[mode.value])
 const currentProject = computed(() => projects.value[currentIndex.value])
+
+watch(currentProject, () => {
+  imageLoaded.value = false
+})
+
+// 当前图片加载完成后再空闲预取下一张，浏览时基本无感等待
+function prefetch(src) {
+  if (!src) return
+  const img = new Image()
+  img.decoding = 'async'
+  img.src = src
+}
+
+function prefetchNext() {
+  const next = projects.value[currentIndex.value + 1]
+  if (!next || !next.image) return
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(() => prefetch(next.image), { timeout: 1200 })
+  } else {
+    setTimeout(() => prefetch(next.image), 250)
+  }
+}
+
+function onImageLoad() {
+  imageLoaded.value = true
+  prefetchNext()
+}
 
 function scrollToTop() {
   nextTick(() => {
@@ -194,9 +236,37 @@ function next() {
 }
 
 .image-wrapper {
+  position: relative;
   width: 100%;
+  min-height: 240px;
   display: flex;
   justify-content: center;
+}
+
+.img-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #9fb0cf;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-top-color: #6fa0e8;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 .project-img {
@@ -204,6 +274,12 @@ function next() {
   height: auto;
   object-fit: contain;
   border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-img.loaded {
+  opacity: 1;
 }
 
 .info-panel {

@@ -1,7 +1,7 @@
 <template>
   <div class="ipod-about">
     <div class="profile">
-      <div class="avatar"><img src="/头像.jpg" alt="头像" /></div>
+      <div class="avatar"><img src="/头像.webp" alt="头像" loading="lazy" decoding="async" /></div>
       <div class="profile-info">
         <div class="name">叶柏君 / Bergin Ye</div>
         <div class="sub">广东财经大学 · 2027 届 · 21岁</div>

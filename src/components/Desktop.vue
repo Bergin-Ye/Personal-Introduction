@@ -96,7 +96,7 @@ function handleOpen(id) {
 .wallpaper {
   position: absolute;
   inset: -8px;
-  background-image: url('/怪诞1.png');
+  background-image: url('/怪诞1.webp');
   background-size: cover;
   background-position: center;
   filter: blur(0.2px) contrast(1.05) saturate(1.05);

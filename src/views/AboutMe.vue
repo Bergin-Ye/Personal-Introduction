@@ -7,7 +7,7 @@
 
     <div class="about-body">
       <div class="sidebar">
-        <div class="avatar"><img src="/头像.jpg" alt="头像" /></div>
+        <div class="avatar"><img src="/头像.webp" alt="头像" loading="lazy" decoding="async" /></div>
         <div class="name">叶柏君</div>
         <div class="subtitle">BERGIN YE</div>
 

@@ -38,8 +38,23 @@
         <span class="detail-title">{{ selected.name }}</span>
       </div>
       <div class="detail-body">
-        <img v-if="selected.image" :src="selected.image" :alt="selected.name" class="detail-img" />
-        <div v-else class="detail-placeholder">{{ selected.icon }}</div>
+        <div v-if="selected.image" class="detail-media">
+          <div v-if="!detailLoaded" class="detail-loading">加载中…</div>
+          <img
+            :key="selected.image"
+            :src="selected.image"
+            :alt="selected.name"
+            class="detail-img"
+            :class="{ loaded: detailLoaded }"
+            decoding="async"
+            @load="detailLoaded = true"
+            @error="detailLoaded = true"
+          />
+        </div>
+        <div v-else class="detail-placeholder">
+          <span class="ph-icon">{{ selected.icon }}</span>
+          <span class="ph-text">企业内部系统，涉及公司数据，暂不展示截图</span>
+        </div>
         <div class="detail-info">
           <div class="detail-name">{{ selected.name }}</div>
           <div class="detail-meta">{{ selected.meta }} · {{ selected.role }}</div>
@@ -57,11 +72,12 @@
 
 <script setup>
 import { ref, computed, inject, watch } from 'vue'
-import { selfProjects, enterpriseProjects, vibeProjects } from '../../data/projects'
+import { selfProjects, enterpriseProjects } from '../../data/projects'
 
 const mode = ref('self')
 const selected = ref(null)
 const highlightIndex = ref(0)
+const detailLoaded = ref(false)
 
 const wheelAction = inject('wheelAction')
 
@@ -95,18 +111,36 @@ watch(wheelAction, (action) => {
   }
 })
 
-const projectMap = { self: selfProjects, enterprise: enterpriseProjects, vibe: vibeProjects }
+const projectMap = { self: selfProjects, enterprise: enterpriseProjects }
 
 const tabs = [
   { key: 'self', label: '✍️ 自研', count: selfProjects.length },
   { key: 'enterprise', label: '🏭 企业', count: enterpriseProjects.length },
-  { key: 'vibe', label: '⚡ Vibe', count: vibeProjects.length },
 ]
 
 const currentList = computed(() => projectMap[mode.value])
 
 function selectProject(item) {
   selected.value = item
+  detailLoaded.value = false
+  prefetchNext(item)
+}
+
+function prefetchNext(item) {
+  const list = currentList.value
+  const idx = list.findIndex((p) => p.name === item.name)
+  const next = list[idx + 1]
+  if (!next || !next.image) return
+  const run = () => {
+    const img = new Image()
+    img.decoding = 'async'
+    img.src = next.image
+  }
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(run, { timeout: 1200 })
+  } else {
+    setTimeout(run, 250)
+  }
 }
 </script>
 
@@ -169,7 +203,17 @@ function selectProject(item) {
 .detail-title { margin-left: auto; opacity: 0.8; font-size: 10px; }
 
 .detail-body { background: #fff; }
-.detail-img { width: 100%; height: auto; display: block; border-bottom: 1px solid #eee; }
+.detail-media { position: relative; min-height: 100px; background: #f3f3f3; }
+.detail-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 9px; color: #999; font-family: var(--font-pixel);
+}
+.detail-img {
+  position: relative; z-index: 1;
+  width: 100%; height: auto; display: block; border-bottom: 1px solid #eee;
+  opacity: 0; transition: opacity 0.25s ease;
+}
+.detail-img.loaded { opacity: 1; }
 .detail-info { padding: 8px 10px; }
 .detail-name { font-size: 13px; font-weight: bold; color: #2455a8; margin-bottom: 2px; font-family: var(--font-pixel); }
 .detail-meta { font-size: 9px; color: #888; margin-bottom: 5px; }
@@ -184,7 +228,9 @@ function selectProject(item) {
   font-family: var(--font-pixel);
 }
 .detail-placeholder {
-  display: flex; align-items: center; justify-content: center;
-  height: 90px; font-size: 40px; background: #eee;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; min-height: 120px; padding: 18px; background: #eee; text-align: center;
 }
+.detail-placeholder .ph-icon { font-size: 40px; }
+.detail-placeholder .ph-text { font-size: 9px; color: #888; line-height: 1.5; font-family: var(--font-body); }
 </style>
